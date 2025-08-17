@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attendance System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c6fbb;
+            --primary-dark: #1a4d8c;
+            --secondary: #34a853;
+            --danger: #ea4335;
+            --warning: #fbbc05;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border: #dee2e6;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .dashboard-title {
+            font-size: 28px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dashboard-title i {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .employee-profile {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 600;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 3px;
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .attendance-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .attendance-status {
+            font-size: 18px;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--light);
+            width: 100%;
+        }
+        
+        .status-present {
+            background: #e6f4ea;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .status-absent {
+            background: #fce8e6;
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 12px;
+            background: #f0f7ff;
+            border-radius: 8px;
+            width: 100%;
+        }
+        
+        .location-info i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .map-placeholder {
+            height: 200px;
+            background: #e9f5ff;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .map-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .calendar-container {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .calendar-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 10px;
+            color: var(--primary);
+        }
+        
+        .calendar-day {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--light);
+            font-weight: 500;
+        }
+        
+        .calendar-day.present {
+            background: #e6f4ea;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .calendar-day.absent {
+            background: #fce8e6;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+        
+        .calendar-day.late {
+            background: #fef7e0;
+            color: var(--warning);
+            border: 2px solid var(--warning);
+        }
+        
+        .calendar-day.weekend {
+            background: #f0f0f0;
+            color: var(--gray);
+        }
+        
+        .calendar-day.today {
+            border: 3px solid var(--primary);
+            font-weight: 700;
+        }
+        
+        .attendance-history {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .history-date {
+            font-weight: 500;
+        }
+        
+        .history-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .history-present {
+            background: #e6f4ea;
+            color: var(--secondary);
+        }
+        
+        .history-absent {
+            background: #fce8e6;
+            color: var(--danger);
+        }
+        
+        .history-late {
+            background: #fef7e0;
+            color: var(--warning);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transform: translateX(200%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-success {
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .notification-error {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .notification i {
+            font-size: 24px;
+        }
+        
+        .notification-success i {
+            color: var(--secondary);
+        }
+        
+        .notification-error i {
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-clipboard-user"></i>
+                </div>
+                <div class="logo-text">Breath Plus Pharmacy</div>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div>
+                    <div style="font-weight: 600;" id="userName"></div>
+                    <div style="font-size: 14px; color: var(--gray);">Employee</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-title">
+            <i class="fas fa-calendar-check"></i>
+            <span>Employee Attendance Dashboard</span>
+        </div>
+        
+        <div class="main-content">
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Employee Profile</h2>
+                    </div>
+                    
+                    <div class="employee-profile">
+                        <div class="profile-avatar" id="profileAvatar"></div>
+                        <div class="profile-info">
+                            <div class="profile-name" id="employeeName">Loading...</div>
+                            <div class="profile-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Employee ID</span>
+                                    <span class="detail-value" id="employeeId"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Department</span>
+                                    <span class="detail-value" id="employeeDept"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Position</span>
+                                    <span class="detail-value" id="employeePosition"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Branch</span>
+                                    <span class="detail-value" id="employeeBranch"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Mark Attendance</h2>
+                        <div class="current-time" id="currentTime"></div>
+                    </div>
+                    
+                    <div class="attendance-container">
+                        <button class="btn btn-primary" id="markAttendance">
+                            <i class="fas fa-fingerprint"></i> Mark Today's Attendance
+                        </button>
+                        
+                        <div class="attendance-status" id="attendanceStatus">
+                            Status: Not marked yet
+                        </div>
+                        
+                        <div class="location-info">
+                            <i class="fas fa-location-dot"></i>
+                            <span id="locationStatus">Checking your location...</span>
+                        </div>
+                        
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p>Location Verification Map</p>
+                            <small>Your location must be within company premises</small>
+                        </div>
+                        
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-value" id="daysPresent">0</div>
+                                <div class="stat-label">Days Present</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="daysAbsent">0</div>
+                                <div class="stat-label">Days Absent</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="onTime">0%</div>
+                                <div class="stat-label">On Time</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="attendanceRate">0%</div>
+                                <div class="stat-label">Attendance Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Attendance Calendar</h2>
+                        <button class="btn btn-outline" id="viewAttendance">
+                            <i class="fas fa-history"></i> View Full History
+                        </button>
+                    </div>
+                    
+                    <div class="calendar-container" id="calendarContainer">
+                        <div class="calendar-header">Sun</div>
+                        <div class="calendar-header">Mon</div>
+                        <div class="calendar-header">Tue</div>
+                        <div class="calendar-header">Wed</div>
+                        <div class="calendar-header">Thu</div>
+                        <div class="calendar-header">Fri</div>
+                        <div class="calendar-header">Sat</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Attendance</h2>
+                    </div>
+                    
+                    <div class="attendance-history" id="attendanceHistory"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <div class="notification-title">Success</div>
+            <div class="notification-message">Your attendance has been recorded successfully!</div>
+        </div>
+    </div>
+    
+    <script>
+        const allowedLocations = [
+            { lat: 28.6139, lng: 77.2090, name: "Main Office" },
+            { lat: 28.6150, lng: 77.2100, name: "Branch Office" },
+            { lat: 28.9844618, lng: 77.7064137, name: "Warehouse" }
+        ];
+        const radiusMeters = 100;
+
+        function getDistance(lat1, lng1, lat2, lng2) {
+            function toRad(x) { return x * Math.PI / 180; }
+            const R = 6371e3;
+            const φ1 = toRad(lat1), φ2 = toRad(lat2);
+            const Δφ = toRad(lat2 - lat1), Δλ = toRad(lng2 - lng1);
+            const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function formatDate(date) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${months[date.getMonth()]} ${date.getDate()}`;
+        }
+
+        function showNotification(message, isSuccess) {
+            const notification = document.getElementById('notification');
+            const title = notification.querySelector('.notification-title');
+            const msg = notification.querySelector('.notification-message');
+            
+            title.textContent = isSuccess ? "Success" : "Error";
+            msg.textContent = message;
+            
+            notification.className = "notification";
+            notification.classList.add(isSuccess ? "notification-success" : "notification-error");
+            notification.classList.add("show");
+            
+            setTimeout(() => {
+                notification.classList.remove("show");
+            }, 3000);
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('currentTime').textContent = timeString;
+        }
+
+        function calculateStats(records) {
+            let present = 0, absent = 0, late = 0, onTime = 0;
+            const totalDays = records.length;
+            
+            records.forEach(record => {
+                switch(record.status.toLowerCase()) {
+                    case 'present':
+                        present++;
+                        // Assume check-in before 9:30 AM is on time
+                        const checkInTime = new Date(`2023-01-01 ${record.checkIn}`);
+                        const cutoffTime = new Date(`2023-01-01 09:30:00`);
+                        if (checkInTime <= cutoffTime) onTime++;
+                        break;
+                    case 'absent': absent++; break;
+                    case 'late': late++; break;
+                }
+            });
+
+            const attendanceRate = totalDays > 0 ? ((present + late) / totalDays * 100).toFixed(0) + '%' : '0%';
+            const onTimeRate = (present + late) > 0 ? (onTime / (present + late) * 100).toFixed(0) + '%' : '0%';
+
+            document.getElementById('daysPresent').textContent = present;
+            document.getElementById('daysAbsent').textContent = absent;
+            document.getElementById('onTime').textContent = onTimeRate;
+            document.getElementById('attendanceRate').textContent = attendanceRate;
+        }
+
+        function generateCalendar(records) {
+            const calendarContainer = document.getElementById('calendarContainer');
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Clear previous days
+            while (calendarContainer.children.length > 7) {
+                calendarContainer.removeChild(calendarContainer.lastChild);
+            }
+
+            // Add empty days for alignment
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day weekend';
+                calendarContainer.appendChild(emptyDay);
+            }
+
+            // Add days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const dateStr = date.toISOString().split('T')[0];
+                const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+                const isToday = dateStr === now.toISOString().split('T')[0];
+
+                const record = records.find(r => r.date === dateStr);
+                const statusClass = record ? record.status.toLowerCase() : '';
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                if (isWeekend) dayElement.classList.add('weekend');
+                if (isToday) dayElement.classList.add('today');
+                if (statusClass) dayElement.classList.add(statusClass);
+                dayElement.textContent = day;
+                calendarContainer.appendChild(dayElement);
+            }
+        }
+
+        async function checkLocation() {
+            const locationStatus = document.getElementById('locationStatus');
+            if (!navigator.geolocation) {
+                locationStatus.textContent = "Geolocation not supported by browser";
+                locationStatus.style.color = "var(--danger)";
+                return false;
+            }
+
+            return new Promise((resolve) => {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    let withinAllowed = false;
+                    let nearestLocation = "";
+                    let minDistance = Infinity;
+
+                    for (const loc of allowedLocations) {
+                        const distance = getDistance(latitude, longitude, loc.lat, loc.lng);
+                        if (distance <= radiusMeters) {
+                            withinAllowed = true;
+                            locationStatus.textContent = `You're at ${loc.name} (within allowed area)`;
+                            locationStatus.style.color = "var(--secondary)";
+                            resolve(true);
+                            return;
+                        }
+                        if (distance < minDistance) {
+                            minDistance = distance;
+                            nearestLocation = loc.name;
+                        }
+                    }
+
+                    locationStatus.textContent = `You're not at an allowed location. Nearest: ${nearestLocation} (${Math.round(minDistance)}m away)`;
+                    locationStatus.style.color = "var(--danger)";
+                    resolve(false);
+                }, (error) => {
+                    console.error("Error getting location:", error);
+                    locationStatus.textContent = "Error getting your location. Please enable location services.";
+                    locationStatus.style.color = "var(--danger)";
+                    resolve(false);
+                });
+            });
+        }
+
+        async function loadEmployeeInfo() {
+            try {
+                const res = await fetch('/employee-info', { credentials: 'include' });
+                const data = await res.json();
+                if (data.success) {
+                    const user = data.user;
+                    document.getElementById('employeeName').textContent = user.name;
+                    document.getElementById('employeeId').textContent = user.id || 'N/A';
+                    document.getElementById('employeeDept').textContent = user.department || 'N/A';
+                    document.getElementById('employeePosition').textContent = user.role || 'N/A';
+                    document.getElementById('employeeBranch').textContent = user.branch || 'N/A';
+                    document.getElementById('userName').textContent = user.name;
+                    const initials = user.name.split(' ').map(n => n[0]).join('');
+                    document.getElementById('userAvatar').textContent = initials;
+                    document.getElementById('profileAvatar').textContent = initials;
+                } else {
+                    document.getElementById('employeeName').textContent = 'Unauthorized';
+                    document.getElementById('markAttendance').disabled = true;
+                    document.getElementById('viewAttendance').disabled = true;
+                    showNotification("Unauthorized access", false);
+                }
+            } catch (error) {
+                console.error("Error loading employee info:", error);
+                document.getElementById('employeeName').textContent = 'Error loading profile';
+                showNotification("Error loading employee profile", false);
+            }
+        }
+
+        async function checkAttendance() {
+            try {
+                const res = await fetch('/attendance-status', { credentials: 'include' });
+                const data = await res.json();
+                const markAttendanceBtn = document.getElementById('markAttendance');
+                const attendanceStatus = document.getElementById('attendanceStatus');
+
+                if (data.marked) {
+                    attendanceStatus.textContent = `Status: ${data.status} (${data.checkIn})`;
+                    attendanceStatus.classList.add("status-present");
+                    markAttendanceBtn.disabled = true;
+                    markAttendanceBtn.textContent = "Attendance Marked";
+                    markAttendanceBtn.style.opacity = "0.7";
+                } else {
+                    attendanceStatus.textContent = "Status: Not marked yet";
+                    attendanceStatus.classList.remove("status-present");
+                }
+            } catch (error) {
+                console.error("Error checking attendance:", error);
+                showNotification("Error checking attendance status", false);
+            }
+        }
+
+        async function markAttendance() {
+            const withinAllowed = await checkLocation();
+            if (!withinAllowed) {
+                showNotification("You are not at an allowed location", false);
+                return;
+            }
+
+            try {
+                const res = await fetch('/attendance', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const data = await res.json();
+                const markAttendanceBtn = document.getElementById('markAttendance');
+                const attendanceStatus = document.getElementById('attendanceStatus');
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                if (data.success) {
+                    attendanceStatus.textContent = `Status: Present (${timeString})`;
+                    attendanceStatus.classList.add("status-present");
+                    markAttendanceBtn.disabled = true;
+                    markAttendanceBtn.textContent = "Attendance Marked";
+                    markAttendanceBtn.style.opacity = "0.7";
+
+                    const historyItem = document.createElement('div');
+                    historyItem.className = "history-item";
+                    historyItem.innerHTML = `
+                        <div class="history-date">Today, ${formatDate(now)}</div>
+                        <div class="history-status history-present">Present</div>
+                    `;
+                    document.getElementById('attendanceHistory').prepend(historyItem);
+
+                    showNotification(data.message || "Attendance marked successfully!", true);
+                    
+                    // Refresh calendar and stats
+                    viewAttendance();
+                } else {
+                    showNotification(data.message || "Failed to mark attendance", false);
+                }
+            } catch (error) {
+                console.error("Error marking attendance:", error);
+                showNotification("Error marking attendance", false);
+            }
+        }
+
+        async function viewAttendance() {
+            try {
+                const res = await fetch('/attendance-month', { credentials: 'include' });
+                const data = await res.json();
+                const attendanceHistory = document.getElementById('attendanceHistory');
+
+                if (data.success) {
+                    if (data.records.length === 0) {
+                        attendanceHistory.innerHTML = '<p>No attendance records for this month</p>';
+                        generateCalendar([]);
+                        calculateStats([]);
+                        return;
+                    }
+
+                    // Update stats
+                    calculateStats(data.records);
+
+                    // Update calendar
+                    generateCalendar(data.records);
+
+                    // Update history
+                    attendanceHistory.innerHTML = '';
+                    data.records.forEach(record => {
+                        const date = new Date(record.date);
+                        const statusClass = `history-${record.status.toLowerCase()}`;
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div class="history-date">${formatDate(date)}</div>
+                            <div class="history-status ${statusClass}">${record.status}</div>
+                        `;
+                        attendanceHistory.appendChild(historyItem);
+                    });
+                } else {
+                    attendanceHistory.innerHTML = '<p>Unable to fetch attendance</p>';
+                    showNotification("Unable to fetch attendance records", false);
+                }
+            } catch (error) {
+                console.error("Error fetching attendance:", error);
+                document.getElementById('attendanceHistory').innerHTML = '<p>Error fetching attendance records</p>';
+                showNotification("Error fetching attendance records", false);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            setInterval(updateTime, 1000);
+            updateTime();
+            await loadEmployeeInfo();
+            await checkLocation();
+            await checkAttendance();
+            await viewAttendance();
+
+            document.getElementById('markAttendance').addEventListener('click', markAttendance);
+            document.getElementById('viewAttendance').addEventListener('click', viewAttendance);
+        });
+    </script>
+</body>
+</html>

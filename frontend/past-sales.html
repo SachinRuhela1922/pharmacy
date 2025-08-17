@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare - Past Sales</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2a7cc7;
+      --primary-dark: #1e5f9e;
+      --secondary: #4caf50;
+      --secondary-dark: #3d8b40;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --danger: #dc3545;
+      --warning: #ffc107;
+      --success: #28a745;
+      --border-radius: 8px;
+      --box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f4f8;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo i {
+      font-size: 28px;
+    }
+    
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+    }
+    
+    .pharmacy-info {
+      text-align: right;
+      font-size: 14px;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 15px;
+      border-radius: var(--border-radius);
+    }
+    
+    /* Navigation */
+    .nav-container {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 15px 20px;
+      margin: 20px 0;
+    }
+    
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .nav-btn {
+      padding: 12px 20px;
+      border-radius: var(--border-radius);
+      background: var(--light-gray);
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .nav-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    /* Date Filter */
+    .filter-section {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+    }
+    
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .filter-group label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+    
+    input, select, button {
+      padding: 12px 15px;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--border-radius);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(42, 124, 199, 0.2);
+    }
+    
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .btn-submit {
+      background: var(--secondary);
+    }
+    
+    .btn-submit:hover {
+      background: var(--secondary-dark);
+    }
+    
+    /* Summary Cards */
+    .summary-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .summary-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card-title {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .card-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .card-desc {
+      font-size: 13px;
+      color: var(--gray);
+    }
+    
+    .cash-card {
+      border-top: 4px solid var(--primary);
+    }
+    
+    .pending-card {
+      border-top: 4px solid var(--warning);
+    }
+    
+    .upi-card {
+      border-top: 4px solid var(--secondary);
+    }
+    
+    .total-card {
+      border-top: 4px solid var(--success);
+    }
+    
+    /* Table Styles */
+    .table-section {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 20px;
+      margin-bottom: 30px;
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    
+    th {
+      background-color: #f1f7fd;
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-align: left;
+      padding: 15px;
+      border-bottom: 2px solid var(--light-gray);
+    }
+    
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    
+    tr:hover {
+      background-color: #f8fbff;
+    }
+    
+    .date-header {
+      background-color: #e3f2fd;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .date-total {
+      background-color: #f5f5f5;
+      font-weight: 600;
+    }
+    
+    .payment-cash {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    
+    .payment-pending {
+      color: var(--warning);
+      font-weight: 500;
+    }
+    
+    .payment-upi {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    
+    .spacer-row td {
+      padding: 10px;
+      background: transparent;
+      border: none;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 14px;
+      margin-top: 30px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .pharmacy-info {
+        text-align: center;
+      }
+      
+      .nav-buttons {
+        flex-direction: column;
+      }
+      
+      .filter-section {
+        flex-direction: column;
+      }
+    }
+    
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray);
+    }
+    
+    .empty-state i {
+      font-size: 48px;
+      margin-bottom: 15px;
+      color: var(--light-gray);
+    }
+    
+    .empty-state h3 {
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: var(--border-radius);
+      background: white;
+      box-shadow: var(--box-shadow);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 1000;
+      transform: translateX(200%);
+      transition: transform 0.3s ease;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification-success {
+      border-left: 4px solid var(--success);
+    }
+    
+    .notification-error {
+      border-left: 4px solid var(--danger);
+    }
+    
+    .notification i {
+      font-size: 24px;
+    }
+    
+    .notification-success i {
+      color: var(--success);
+    }
+    
+    .notification-error i {
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-clinic-medical"></i>
+        <div class="logo-text">Breath Plus Pharmacy</div>
+      </div>
+      <div class="pharmacy-info">
+        <div id="pharmacyInfo">Pharmacy Name: Loading... | User: Loading...</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation -->
+    <div class="nav-container">
+      <div class="nav-buttons">
+        <a href="pharmacy-sale.html" class="nav-btn">
+          <i class="fas fa-home"></i>
+          Today's Sales
+        </a>
+        <a href="#" class="nav-btn active">
+          <i class="fas fa-history"></i>
+          Past Sales
+        </a>
+        <a href="#" class="nav-btn">
+          <i class="fas fa-chart-bar"></i>
+          Sales Reports
+        </a>
+        <a href="#" class="nav-btn">
+          <i class="fas fa-user"></i>
+          Account Settings
+        </a>
+      </div>
+    </div>
+    
+    <!-- Page Title -->
+    <h1 style="margin: 20px 0; color: var(--primary-dark);">
+      <i class="fas fa-file-invoice-dollar"></i>
+      Past Sales Records
+    </h1>
+    
+    <!-- Date Filter -->
+    <div class="filter-section">
+      <div class="filter-group">
+        <label for="startDate"><i class="fas fa-calendar-alt"></i> Start Date</label>
+        <input type="date" id="startDate">
+      </div>
+      
+      <div class="filter-group">
+        <label for="endDate"><i class="fas fa-calendar-alt"></i> End Date</label>
+        <input type="date" id="endDate">
+      </div>
+      
+      <div class="filter-group">
+        <label>&nbsp;</label>
+        <button class="btn-submit" id="filterBtn">
+          <i class="fas fa-filter"></i>
+          Filter Sales
+        </button>
+      </div>
+      
+      <div class="filter-group">
+        <label>&nbsp;</label>
+        <button id="downloadBtn" style="background: var(--success);">
+          <i class="fas fa-download"></i>
+          Download Report
+        </button>
+      </div>
+    </div>
+    
+    <!-- Summary Cards -->
+    <div class="summary-section">
+      <div class="summary-card cash-card">
+        <div class="card-title">
+          <i class="fas fa-money-bill-wave"></i>
+          <span>Total Cash</span>
+        </div>
+        <div class="card-value" id="cashTotal">₹0</div>
+        <div class="card-desc">Selected period</div>
+      </div>
+      
+      <div class="summary-card pending-card">
+        <div class="card-title">
+          <i class="fas fa-clock"></i>
+          <span>Total Pending</span>
+        </div>
+        <div class="card-value" id="pendingTotal">₹0</div>
+        <div class="card-desc">Selected period</div>
+      </div>
+      
+      <div class="summary-card upi-card">
+        <div class="card-title">
+          <i class="fas fa-mobile-alt"></i>
+          <span>Total UPI</span>
+        </div>
+        <div class="card-value" id="upiTotal">₹0</div>
+        <div class="card-desc">Selected period</div>
+      </div>
+      
+      <div class="summary-card total-card">
+        <div class="card-title">
+          <i class="fas fa-chart-line"></i>
+          <span>Grand Total</span>
+        </div>
+        <div class="card-value" id="grandTotal">₹0</div>
+        <div class="card-desc">Selected period</div>
+      </div>
+    </div>
+    
+    <!-- Sales Table -->
+    <div class="table-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="section-title">
+          <i class="fas fa-list"></i>
+          Sales Details
+        </h2>
+        <div style="color: var(--gray);" id="dateRangeInfo">
+          <i class="fas fa-info-circle"></i>
+          Select a date range to view sales
+        </div>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>#</th>
+            <th>Medicine</th>
+            <th>Price</th>
+            <th>Payment</th>
+            <th>Amount</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="pastSalesBody">
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <h3>Loading sales...</h3>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 MediCare Pharmacy Sales System | Designed for Professional Pharmacy Management</p>
+  </footer>
+
+  <!-- Notification -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <div>
+      <div class="notification-title">Success</div>
+      <div class="notification-message"></div>
+    </div>
+  </div>
+
+  <script>
+    // DOM Elements
+    const pharmacyInfoEl = document.getElementById('pharmacyInfo');
+    const pastSalesBodyEl = document.getElementById('pastSalesBody');
+    const filterBtn = document.getElementById('filterBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const startDateEl = document.getElementById('startDate');
+    const endDateEl = document.getElementById('endDate');
+    const cashTotalEl = document.getElementById('cashTotal');
+    const pendingTotalEl = document.getElementById('pendingTotal');
+    const upiTotalEl = document.getElementById('upiTotal');
+    const grandTotalEl = document.getElementById('grandTotal');
+    const dateRangeInfoEl = document.getElementById('dateRangeInfo');
+    const notificationEl = document.getElementById('notification');
+
+    // Helper function to format currency
+    function formatCurrency(amount) {
+      return `₹${Number(amount).toFixed(2)}`;
+    }
+
+    // Helper function to format date
+    function formatDate(dateString) {
+      if (!dateString) return 'N/A';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    // Show notification
+    function showNotification(message, isSuccess) {
+      const title = notificationEl.querySelector('.notification-title');
+      const msg = notificationEl.querySelector('.notification-message');
+      
+      title.textContent = isSuccess ? 'Success' : 'Error';
+      msg.textContent = message;
+      
+      notificationEl.className = 'notification';
+      notificationEl.classList.add(isSuccess ? 'notification-success' : 'notification-error');
+      notificationEl.classList.add('show');
+      
+      setTimeout(() => {
+        notificationEl.classList.remove('show');
+      }, 3000);
+    }
+
+    // Load pharmacy info
+    async function loadPharmacyInfo() {
+      try {
+        const res = await fetch('/pharmacy-info', { credentials: 'include' });
+        const data = await res.json();
+        if (data.success && data.user) {
+          const p = data.user;
+          pharmacyInfoEl.innerHTML = `
+            Pharmacy: <strong>${p.name || 'N/A'}</strong> | 
+            User: <strong>${p.username || 'N/A'}</strong>
+          `;
+          pharmacyInfoEl.dataset.username = p.username;
+        } else {
+          throw new Error('Unauthorized');
+        }
+      } catch (err) {
+        console.error('Error loading pharmacy info:', err);
+        pharmacyInfoEl.innerHTML = '<span style="color: var(--danger);">Unauthorized</span>';
+        filterBtn.disabled = true;
+        downloadBtn.disabled = true;
+        showNotification('Unauthorized access or error loading pharmacy info', false);
+      }
+    }
+
+    // Load past sales
+    async function loadPastSales(startDate, endDate) {
+      try {
+        pastSalesBodyEl.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <h3>Loading sales...</h3>
+              </div>
+            </td>
+          </tr>
+        `;
+        
+        const url = startDate && endDate 
+          ? `/past-sales?startDate=${startDate}&endDate=${endDate}`
+          : '/past-sales';
+        const res = await fetch(url, { credentials: 'include' });
+        const data = await res.json();
+
+        if (!data.success || data.sales.length === 0) {
+          pastSalesBodyEl.innerHTML = `
+            <tr>
+              <td colspan="7">
+                <div class="empty-state">
+                  <i class="fas fa-clipboard-list"></i>
+                  <h3>No sales records found</h3>
+                  <p>Try adjusting your date filters</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          cashTotalEl.textContent = formatCurrency(0);
+          pendingTotalEl.textContent = formatCurrency(0);
+          upiTotalEl.textContent = formatCurrency(0);
+          grandTotalEl.textContent = formatCurrency(0);
+          dateRangeInfoEl.innerHTML = `<i class="fas fa-info-circle"></i> No records found`;
+          return;
+        }
+
+        let totalCash = 0;
+        let totalPending = 0;
+        let totalUPI = 0;
+
+        pastSalesBodyEl.innerHTML = '';
+        data.sales.forEach(day => {
+          let dayCash = 0;
+          let dayPending = 0;
+          let dayUPI = 0;
+
+          day.sales.forEach(sale => {
+            const paymentType = sale.paymentType === 'card' ? 'pending' : sale.paymentType;
+            if (paymentType === 'cash') dayCash += Number(sale.amount);
+            if (paymentType === 'pending') dayPending += Number(sale.amount);
+            if (paymentType === 'UPI') dayUPI += Number(sale.amount);
+          });
+
+          totalCash += dayCash;
+          totalPending += dayPending;
+          totalUPI += dayUPI;
+
+          const dayTotal = dayCash + dayPending + dayUPI;
+
+          // Add date header row
+          const dateHeader = document.createElement('tr');
+          dateHeader.className = 'date-header';
+          dateHeader.innerHTML = `
+            <td colspan="7">
+              <i class="fas fa-calendar-day"></i>
+              ${formatDate(day.date)} - 
+              Total: ${formatCurrency(dayTotal)} 
+              (Cash: ${formatCurrency(dayCash)} | 
+              Pending: ${formatCurrency(dayPending)} | 
+              UPI: ${formatCurrency(dayUPI)})
+            </td>
+          `;
+          pastSalesBodyEl.appendChild(dateHeader);
+
+          // Add sales rows
+          day.sales.forEach(sale => {
+            const paymentTypeDisplay = sale.paymentType === 'card' ? 'pending' : sale.paymentType;
+            const paymentClass = `payment-${paymentTypeDisplay.toLowerCase()}`;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${formatDate(day.date)}</td>
+              <td>${sale.serial}</td>
+              <td>${sale.medicineName}</td>
+              <td>${formatCurrency(sale.price)}</td>
+              <td class="${paymentClass}">${paymentTypeDisplay.charAt(0).toUpperCase() + paymentTypeDisplay.slice(1)}</td>
+              <td><strong>${formatCurrency(sale.amount)}</strong></td>
+              <td>${sale.time}</td>
+            `;
+            pastSalesBodyEl.appendChild(tr);
+          });
+
+          // Add spacer row
+          const spacer = document.createElement('tr');
+          spacer.className = 'spacer-row';
+          spacer.innerHTML = `<td colspan="7"></td>`;
+          pastSalesBodyEl.appendChild(spacer);
+        });
+
+        // Update summary cards
+        cashTotalEl.textContent = formatCurrency(totalCash);
+        pendingTotalEl.textContent = formatCurrency(totalPending);
+        upiTotalEl.textContent = formatCurrency(totalUPI);
+        grandTotalEl.textContent = formatCurrency(totalCash + totalPending + totalUPI);
+
+        // Update date range info
+        dateRangeInfoEl.innerHTML = `
+          <i class="fas fa-info-circle"></i>
+          Showing records from ${formatDate(startDate)} to ${formatDate(endDate)}
+        `;
+      } catch (err) {
+        console.error('Error loading past sales:', err);
+        pastSalesBodyEl.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <i class="fas fa-exclamation-circle"></i>
+                <h3>Error loading sales</h3>
+                <p>Unable to fetch sales data. Please try again later.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        showNotification('Failed to load past sales', false);
+      }
+    }
+
+    // Download report
+    async function downloadReport() {
+      const startDate = startDateEl.value;
+      const endDate = endDateEl.value;
+      if (!startDate || !endDate) {
+        showNotification('Please select both start and end dates', false);
+        return;
+      }
+
+      try {
+        const res = await fetch(`/past-sales?startDate=${startDate}&endDate=${endDate}`, { credentials: 'include' });
+        const data = await res.json();
+        if (!data.success || data.sales.length === 0) {
+          showNotification('No sales data available for the selected period', false);
+          return;
+        }
+
+        // Generate CSV
+        let csv = 'Date,Serial,Medicine,Price,Payment Type,Amount,Time\n';
+        data.sales.forEach(day => {
+          day.sales.forEach(sale => {
+            const paymentType = sale.paymentType === 'card' ? 'pending' : sale.paymentType;
+            csv += `${day.date},${sale.serial},"${sale.medicineName}",${sale.price},${paymentType},${sale.amount},${sale.time}\n`;
+          });
+        });
+
+        // Create and download CSV
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sales_${startDate}_to_${endDate}.csv`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+
+        showNotification('Sales report downloaded successfully', true);
+      } catch (err) {
+        console.error('Error downloading report:', err);
+        showNotification('Failed to download sales report', false);
+      }
+    }
+
+    // Event listeners
+    filterBtn.addEventListener('click', () => {
+      const startDate = startDateEl.value;
+      const endDate = endDateEl.value;
+      if (!startDate || !endDate) {
+        showNotification('Please select both start and end dates', false);
+        return;
+      }
+      if (new Date(startDate) > new Date(endDate)) {
+        showNotification('Start date must be before end date', false);
+        return;
+      }
+      loadPastSales(startDate, endDate);
+    });
+
+    downloadBtn.addEventListener('click', downloadReport);
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Set default date range (last 30 days)
+      const today = new Date();
+      const last30Days = new Date(today);
+      last30Days.setDate(today.getDate() - 30);
+      
+      startDateEl.value = last30Days.toISOString().split('T')[0];
+      endDateEl.value = today.toISOString().split('T')[0];
+
+      await loadPharmacyInfo();
+      await loadPastSales(startDateEl.value, endDateEl.value);
+    });
+  </script>
+</body>
+</html>
